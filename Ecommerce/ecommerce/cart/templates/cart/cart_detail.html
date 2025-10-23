@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier</title>
+    <link rel="stylesheet" href="{% static 'css/styles01.css' %}">
+</head>
+<body>
+    <header>
+        {% if user.is_authenticated %}
+            <p>Bienvenue, {{ user.username }} !</p>
+        {% else %}
+            <p>Bienvenue, visiteur !</p>
+        {% endif %}
+        <div class="header-container">
+            <h1 class="site-title">Candles</h1>
+            <a href="{% url 'product_list' %}" class="auth-btn return">Retour aux produits</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Votre Panier</h1>
+        <ul>
+            {% for item in cart_items %}
+            <li>
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="product-image">
+                <div class="product-details">
+                    <h2>{{ item.product.name }}</h2>
+                    <p>Quantité : {{ item.quantity }}</p>
+                    <p>Prix unitaire : €{{ item.product.price }}</p>
+                    <p>Total : €{{ item.total_price }}</p>
+                </div>
+                <form method="post" action="{% url 'remove' item.product.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Supprimer</button>
+                </form>
+            </li>
+            {% empty %}
+            <h4>Votre panier est vide. <a href="{% url 'product_list' %}">Ajoutez des produits !</a></h4>
+            {% endfor %}
+        </ul>
+
+        <h3>Total : €{{ total }}</h3>
+        <form method="post" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <div class="button-container">
+                <a href="{% url 'choose_options' %}" class="btn">Validé la commande</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

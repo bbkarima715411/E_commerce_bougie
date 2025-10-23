@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="{% static 'css/styles03.css' %}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-container">
+            <h1 class="site-title">Candles</h1>
+            <nav class="navbar">
+                <a href="{% url 'product_list' %}">Accueil</a>
+                <a href="{% url 'user_login' %}">Connexion</a>
+                <a href="{% url 'user_register' %}">Inscription</a>
+                <a href="{% url 'cart_detail' %}">Panier</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <h1>Inscription</h1>
+        <p class="accroche">Rejoignez notre boutique et découvrez nos produits exceptionnels !</p>
+    
+        <form method="POST" action="{% url 'user_register' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+            </div>
+            <button type="submit">S'inscrire</button>
+        </form>
+    
+        <p>Déjà un compte ? <a href="{% url 'user_login' %}">Connectez-vous ici</a></p>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>© 2024 Candles | Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Modes de paiement</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

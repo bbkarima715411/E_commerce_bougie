@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Détails</title>
+    <link rel="stylesheet" href="{% static 'css/styles08.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{{ product.name }}</h1>
+    </header>
+
+    <main>
+        <section class="product-detail">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+            <p>Bougie Naturelle à la Cire Végétale et Huiles Essentielles</p>
+            <p>Offrez-vous une expérience de bien-être pure avec notre bougie artisanale, soigneusement élaborée à partir de cire végétale 100% naturelle, une alternative éco-responsable et sans produit toxique. Nous avons choisi des huiles essentielles pures pour infuser chaque bougie de senteurs authentiques, créées à partir des trésors de la nature.
+                Idéale pour purifier l'air tout en apportant une atmosphère chaleureuse, chaque bougie brûle lentement, vous offrant une durée de combustion d'environ  heures. Sa flamme douce et son parfum délicat transforment votre espace en un havre de paix, respectueux de l'environnement et de votre santé.
+                Sans paraffine ni substances chimiques, cette bougie garantit une combustion propre et saine. Profitez d'un moment de relaxation, en toute sécurité et avec conscience.</p>
+            
+            <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <p class="product-description">{{ product.description }}</p>
+                <p class="product-price">Prix : €{{ product.price }}</p>
+                <a href="{% url 'cart_add' product.id %}" class="add-to-cart-btn">Ajouter au panier</a>
+                <!-- Bouton Retour -->
+                <a href="{% url 'product_list' %}" class="back-to-list-btn">Retour vers la boutique</a>
+            </div>
+        </section>
+    </main>
+
+
+</body>
+</html>

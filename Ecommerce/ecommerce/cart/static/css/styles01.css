@@ -1,0 +1,260 @@
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f9f9fb;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.site-title {
+    color: #fff;
+    font-family: 'Cursive', sans-serif;
+    font-size: 2rem;
+}
+
+.auth-btn {
+    padding: 10px 15px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.auth-btn:hover {
+    background-color: #e74c3c;
+}
+
+.auth-btn.return {
+    background-color: #e74c3c;
+}
+
+.auth-btn.return:hover {
+    background-color: #c0392b;
+}
+
+/* Panier */
+main {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    margin-top: 80px; /* Pour éviter de chevaucher l'en-tête */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1, h4 {
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Produits */
+.product-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.product-details {
+    flex-grow: 1;
+}
+
+.product-details h2 {
+    margin: 0 0 10px;
+    color: #2c3e50;
+    font-size: 1.2rem;
+}
+
+.product-details p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* Boutons */
+.button-container {
+    display: flex; /* Active le Flexbox */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+    margin-top: 20px; /* Espace au-dessus pour aérer */
+}
+
+.btn {
+    display: inline-block; /* Permet de styliser le lien comme un bouton */
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none; /* Retire le soulignement */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px); /* Animation au survol */
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+button.return {
+    background-color: #e74c3c;
+}
+
+button.return:hover {
+    background-color: #c0392b;
+}
+
+.form-adresse {
+    background-color: #e9ddcc; /* Une couleur de fond douce */
+    border: 1px solid #fcdecf; /* Une bordure subtile */
+    padding: 20px;
+    border-radius: 10px;
+    width: 50%;
+    margin: 20px auto; /* Centrer le formulaire */
+}
+
+.form-adresse label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-adresse input[type="text"],
+.form-adresse select {
+    width: 100%; /* Largeur des champs */
+    padding: 10px; /* Espacement interne */
+    margin-bottom: 10px; /* Espacement entre les champs */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Évite que le padding change la largeur totale */
+}
+
+.form-adresse button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-adresse button:hover {
+    background-color: #c0392b;
+}
+
+
+form {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    text-align: center;
+}
+
+form h3 {
+    margin-bottom: 10px;
+    color: #443a47;
+}
+
+form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form button {
+    background-color: #e74c3c;;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #c0392b;
+}
+
+
+/* Responsivité */
+@media (max-width: 768px) {
+    li {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+}

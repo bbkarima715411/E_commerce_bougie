@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande Validée</title>
+    <link rel="stylesheet" href="{% static 'css/styles01.css' %}">
+</head>
+<body>
+    <h1>Choisissez vos options</h1>
+<form method="post" class="form-adresse">
+    {% csrf_token %}
+    <h2>Adresse de livraison</h2>
+    <label for="address_line1">Adresse (ligne 1) :</label>
+    <input type="text" id="address_line1" name="address_line1" placeholder="Rue et numéro" required>
+    <br>
+    <label for="address_line2">Adresse (ligne 2) :</label>
+    <input type="text" id="address_line2" name="address_line2" placeholder="Appartement, bâtiment, etc. (facultatif)">
+    <br>
+    <label for="city">Ville :</label>
+    <input type="text" id="city" name="city" required>
+    <br>
+    <label for="postal_code">Code postal :</label>
+    <input type="text" id="postal_code" name="postal_code" required>
+    <br>
+    <label for="country">Pays :</label>
+    <input type="text" id="country" name="country" required>
+    <br>
+    <button type="submit">Valider</button>
+</form>
+
+
+        <!-- Options de paiement -->
+        <h2>Options de paiement</h2>
+
+        <label for="payment_method">Méthode de paiement :</label>
+        <select name="payment_method" id="payment_method">
+            <option value="Carte de crédit">Carte de crédit</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Virement bancaire">Virement bancaire</option>
+        </select>
+        <br>
+
+        <!-- Transporteur -->
+        <h2>Transporteur</h2>
+
+        <label for="shipping_method">Transporteur :</label>
+        <select name="shipping_method" id="shipping_method">
+            <option value="DHL">DHL</option>
+            <option value="UPS">UPS</option>
+            <option value="La Poste">La Poste</option>
+        </select>
+        <br>
+
+        <!-- Bouton de validation -->
+        <button type="submit">Valider</button>
+    </form>
+</body>
+</html>

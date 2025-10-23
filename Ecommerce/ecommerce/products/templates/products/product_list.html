@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candles Store - Nos Produits</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="header-container">
+            <h1 class="site-title">Candles</h1>
+            
+            <nav class="navbar">
+                <a href="{% url 'product_list' %}">Accueil</a>
+                <a href="{% url 'cart_detail' %}">Panier</a>
+                
+                {% if user.is_authenticated %}
+                    <span>Bienvenue, {{ user.username }} !</span>
+                    <!-- Formulaire de déconnexion -->
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'user_login' %}">Connexion</a>
+                    <a href="{% url 'user_register' %}">Inscription</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="product-section">
+            <ul class="product-list">
+                {% for product in products %}
+                <li class="product-item">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description }}</p>
+                    <p class="product-price">Prix : €{{ product.price }}</p>
+                    
+                    {% if product.image %}
+                        <a href="{% url 'product_detail' product.id %}">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                        </a>
+                    {% else %}
+                        <p class="no-image">Aucune image disponible</p>
+                    {% endif %}
+                    
+                    <a href="{% url 'cart_add' product.id %}" class="add-to-cart-btn">Ajouter au panier</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-container">
+            <section class="footer-section">
+                <h3>Conditions Générales</h3>
+                <p>Découvrez nos conditions générales</p>
+            </section>
+            <section class="footer-section">
+                <h3>Transporteurs</h3>
+                <ul>
+                    <li>Bpost</li>
+                    <li>UPS</li>
+                    <li>DHL</li>
+                </ul>
+            </section>
+            <section class="footer-section">
+                <h3>Moyens de Paiement</h3>
+                <ul>
+                    <li>Visa</li>
+                    <li>PayPal</li>
+                    <li>Bancontact</li>
+                </ul>
+            </section>
+        </div>
+    </footer>
+</body>
+</html>

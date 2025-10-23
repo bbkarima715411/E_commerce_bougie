@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ candle.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/styles03.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1 class="site-title">Candles Store</h1>
+        <nav class="navbar">
+            <a href="{% url 'product_list' %}">Accueil</a>
+            <a href="{% url 'user_login' %}">Connexion</a>
+            <a href="{% url 'user_register' %}">Inscription</a>
+            <a href="{% url 'cart_detail' %}">Panier</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="candle-detail">
+        <h1>{{ candle.name }}</h1>
+        <img src="{{ candle.image.url }}" alt="{{ candle.name }}" class="candle-image">
+        <p><strong>Senteur :</strong> {{ candle.scent }}</p>
+        <p><strong>Description :</strong> {{ candle.description }}</p>
+        <p><strong>Prix :</strong> {{ candle.price }} €</p>
+        <button>Ajouter au panier</button>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <p>© 2024 Candles Store | Tous droits réservés</p>
+        <div class="footer-links">
+            <a href="#">Politique de confidentialité</a>
+            <a href="#">Conditions d'utilisation</a>
+            <a href="#">Modes de paiement</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
